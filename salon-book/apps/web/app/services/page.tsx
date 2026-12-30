@@ -168,7 +168,7 @@ export default function ServicesPage() {
                   {service.id === "wash-cut-blowout" && (
                     <div className="mb-5 overflow-hidden rounded-xl border border-[#C9C2B6] bg-[#EAE7E2]">
                       <Image
-                        src="https://i.ibb.co.com/Dgz2fHGY/Gemini-Generated-Image-eb2e457df00e0b39-5.jpg"
+                        src="https://i.ibb.co.com/XfL1jQMh/Gemini-Generated-Image-eb2e457df00e0b39-1.jpg"
                         alt="Hair Color & Highlights"
                         width={800}
                         height={1067}
