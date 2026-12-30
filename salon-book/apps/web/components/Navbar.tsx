@@ -278,6 +278,14 @@ export default function Navbar() {
               >
                 Sign Up
               </Link>
+              <Link
+                href="/profile"
+                aria-label="Profile"
+                title="Profile"
+                className="inline-flex h-9 w-9 items-center justify-center rounded-full border border-[#C9C2B6] bg-[#FAF8F5] text-[#1B365D] transition-colors hover:bg-[#EAE7E2] hover:text-[#122642] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#1B365D] focus-visible:ring-offset-2 focus-visible:ring-offset-[#FAF8F5]"
+              >
+                <UserRound aria-hidden="true" className="h-4 w-4" />
+              </Link>
             </>
           )}
         </div>
@@ -339,12 +347,20 @@ export default function Navbar() {
                 </button>
               </div>
             ) : (
-              <div className="mt-2 grid grid-cols-2 gap-2 border-t border-[#C9C2B6] pt-3">
+              <div className="mt-2 grid grid-cols-[1fr_1fr_auto] items-center gap-2 border-t border-[#C9C2B6] pt-3">
                 <Link href="/sign-in" className="rounded-md border border-[#C9C2B6] px-3 py-2.5 text-center text-sm font-medium text-[#1B365D]">
                   Sign In
                 </Link>
                 <Link href="/sign-up" className="rounded-md bg-[#1B365D] px-3 py-2.5 text-center text-sm font-medium text-white">
                   Sign Up
+                </Link>
+                <Link
+                  href="/profile"
+                  aria-label="Profile"
+                  title="Profile"
+                  className="inline-flex h-9 w-9 items-center justify-center rounded-full border border-[#C9C2B6] bg-[#FAF8F5] text-[#1B365D] transition-colors hover:bg-[#EAE7E2] hover:text-[#122642] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#1B365D]"
+                >
+                  <UserRound aria-hidden="true" className="h-4 w-4" />
                 </Link>
               </div>
             )}

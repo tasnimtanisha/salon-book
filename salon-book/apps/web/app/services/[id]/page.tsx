@@ -37,10 +37,7 @@ export default function ServiceDetailsPage() {
   const [confirmed, setConfirmed] = React.useState(false)
 
   React.useEffect(() => {
-    const today = new Date()
-    setMinimumDate(toLocalDateValue(today))
-    today.setDate(today.getDate() + 1)
-    setBookingDate(toLocalDateValue(today))
+    setMinimumDate(toLocalDateValue(new Date()))
   }, [])
 
   if (!service) {
@@ -159,6 +156,7 @@ export default function ServiceDetailsPage() {
                 type="date"
                 min={minimumDate || undefined}
                 value={bookingDate}
+                required
                 onChange={(event) => updateBookingDate(event.target.value)}
                 className="mt-2 h-12 w-full rounded-xl border border-[#C9C2B6] bg-white px-3 text-sm text-[#141C2B] outline-none focus:border-[#1B365D] focus:ring-2 focus:ring-[#1B365D]/20"
               />
