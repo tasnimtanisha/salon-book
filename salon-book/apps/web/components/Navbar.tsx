@@ -17,6 +17,8 @@ type NavLink = {
 const navLinks: NavLink[] = [
   { label: "Home", href: "/" },
   { label: "Browse Services", href: "/services" },
+  { label: "How It Works", href: "/how-it-works" },
+  { label: "About Us", href: "/about" },
 ]
 
 const sessionEventName = "salonbook:auth-session"
@@ -173,10 +175,10 @@ export default function Navbar() {
 
   return (
     <header className="sticky top-0 z-50 border-b border-[#C9C2B6] bg-[#FAF8F5]/95 backdrop-blur">
-      <nav className="mx-auto flex h-16 max-w-7xl items-center justify-between px-4 sm:px-6 lg:px-8" aria-label="Primary navigation">
+      <nav className="mx-auto grid h-16 max-w-7xl grid-cols-[1fr_auto] items-center px-4 sm:px-6 lg:grid-cols-[1fr_auto_1fr] lg:px-8" aria-label="Primary navigation">
         <Link
           href="/"
-          className="flex items-center rounded-md text-xl font-bold tracking-tight text-[#141C2B] outline-none focus-visible:ring-2 focus-visible:ring-[#1B365D] focus-visible:ring-offset-2"
+          className="flex items-center justify-self-start rounded-md text-xl font-bold tracking-tight text-[#141C2B] outline-none focus-visible:ring-2 focus-visible:ring-[#1B365D] focus-visible:ring-offset-2"
           aria-label="SalonBook home"
         >
           <Image
@@ -190,7 +192,7 @@ export default function Navbar() {
           <span>SalonBook</span>
         </Link>
 
-        <div className="hidden items-center gap-1 md:flex">
+        <div className="hidden items-center justify-center gap-6 whitespace-nowrap lg:flex">
           {navLinks.map((link) => {
             const active = pathname === link.href
             return (
@@ -198,22 +200,26 @@ export default function Navbar() {
                 key={link.href}
                 href={link.href}
                 aria-current={active ? "page" : undefined}
-                className={`rounded-md px-3 py-2 text-sm font-medium transition-colors outline-none hover:text-[#1B365D] focus-visible:ring-2 focus-visible:ring-[#1B365D] ${
-                  active ? "text-[#1B365D]" : "text-[#141C2B]"
+                className={`rounded-md px-2 py-2 text-sm font-medium transition-colors outline-none hover:text-[#1B365D] focus-visible:ring-2 focus-visible:ring-[#1B365D] ${
+                  active
+                    ? "text-[#1B365D] underline decoration-2 underline-offset-8"
+                    : "text-[#141C2B]"
                 }`}
               >
                 {link.label}
               </Link>
             )
           })}
+        </div>
 
+        <div className="hidden items-center justify-end gap-3 whitespace-nowrap lg:flex">
           {sessionLoading ? (
-            <div className="ml-3 flex h-10 items-center gap-2" aria-label="Loading account">
+            <div className="flex h-10 items-center gap-2" aria-label="Loading account">
               <div className="h-9 w-9 animate-pulse rounded-full bg-[#EAE7E2]" />
               <div className="h-4 w-24 animate-pulse rounded bg-[#EAE7E2]" />
             </div>
           ) : session ? (
-            <div ref={profileRef} className="relative ml-2">
+            <div ref={profileRef} className="relative">
               <button
                 type="button"
                 onClick={() => setProfileOpen((open) => !open)}
@@ -259,7 +265,7 @@ export default function Navbar() {
               )}
             </div>
           ) : (
-            <div className="ml-3 flex items-center gap-2">
+            <>
               <Link
                 href="/sign-in"
                 className="rounded-md px-3 py-2 text-sm font-medium text-[#1B365D] outline-none hover:bg-[#EAE7E2] focus-visible:ring-2 focus-visible:ring-[#1B365D]"
@@ -272,13 +278,13 @@ export default function Navbar() {
               >
                 Sign Up
               </Link>
-            </div>
+            </>
           )}
         </div>
 
         <button
           type="button"
-          className="flex h-10 w-10 items-center justify-center rounded-md text-[#141C2B] outline-none hover:bg-[#EAE7E2] focus-visible:ring-2 focus-visible:ring-[#1B365D] md:hidden"
+          className="flex h-10 w-10 items-center justify-self-end rounded-md text-[#141C2B] outline-none hover:bg-[#EAE7E2] focus-visible:ring-2 focus-visible:ring-[#1B365D] lg:hidden"
           aria-label={mobileOpen ? "Close navigation menu" : "Open navigation menu"}
           aria-expanded={mobileOpen}
           aria-controls="mobile-navigation"
@@ -289,7 +295,7 @@ export default function Navbar() {
       </nav>
 
       {mobileOpen && (
-        <div id="mobile-navigation" className="border-t border-[#C9C2B6] bg-[#FAF8F5] md:hidden">
+        <div id="mobile-navigation" className="border-t border-[#C9C2B6] bg-[#FAF8F5] lg:hidden">
           <div className="mx-auto flex max-w-7xl flex-col px-4 py-3 sm:px-6">
             {navLinks.map((link) => {
               const active = pathname === link.href
@@ -298,7 +304,7 @@ export default function Navbar() {
                   key={link.href}
                   href={link.href}
                   aria-current={active ? "page" : undefined}
-                  className={`rounded-md px-3 py-3 text-sm font-medium transition-colors hover:text-[#1B365D] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#1B365D] ${active ? "text-[#1B365D]" : "text-[#141C2B]"}`}
+                  className={`rounded-md px-3 py-3 text-sm font-medium transition-colors hover:text-[#1B365D] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#1B365D] ${active ? "text-[#1B365D] underline decoration-2 underline-offset-4" : "text-[#141C2B]"}`}
                 >
                   {link.label}
                 </Link>
