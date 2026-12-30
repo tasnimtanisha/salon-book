@@ -177,6 +177,18 @@ export default function ServicesPage() {
                       />
                     </div>
                   )}
+                  {service.id === "soft-layers-style" && (
+                    <div className="mb-5 overflow-hidden rounded-xl border border-[#C9C2B6] bg-[#EAE7E2]">
+                      <Image
+                        src="https://i.ibb.co.com/JRNHcFsT/Gemini-Generated-Image-eb2e457df00e0b39-5.jpg"
+                        alt="Facial & Skin Care"
+                        width={800}
+                        height={1067}
+                        unoptimized
+                        className="aspect-[4/5] w-full object-cover object-top"
+                      />
+                    </div>
+                  )}
                   {service.id === "hydration-facial" && (
                     <div className="mb-5 overflow-hidden rounded-xl border border-[#C9C2B6] bg-[#EAE7E2]">
                       <Image
