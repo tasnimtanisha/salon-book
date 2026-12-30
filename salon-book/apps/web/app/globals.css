@@ -1,0 +1,37 @@
+/* SalonBook Warm Stone & Navy theme overrides. */
+:root,
+.dark {
+  color-scheme: light;
+  --background: #EAE7E2;
+  --foreground: #141C2B;
+  --card: #FAF8F5;
+  --card-foreground: #141C2B;
+  --popover: #FAF8F5;
+  --popover-foreground: #141C2B;
+  --primary: #1B365D;
+  --primary-foreground: #FFFFFF;
+  --secondary: #FAF8F5;
+  --secondary-foreground: #1B365D;
+  --muted: #EAE7E2;
+  --muted-foreground: #475569;
+  --accent: #FAF8F5;
+  --accent-foreground: #1B365D;
+  --border: #C9C2B6;
+  --input: #C9C2B6;
+  --ring: #1B365D;
+  --sidebar: #FAF8F5;
+  --sidebar-foreground: #141C2B;
+  --sidebar-primary: #1B365D;
+  --sidebar-primary-foreground: #FFFFFF;
+  --sidebar-accent: #EAE7E2;
+  --sidebar-accent-foreground: #1B365D;
+  --sidebar-border: #C9C2B6;
+  --sidebar-ring: #1B365D;
+}
+
+@layer base {
+  body {
+    background-color: var(--background);
+    color: var(--foreground);
+  }
+}
