@@ -177,6 +177,18 @@ export default function ServicesPage() {
                       />
                     </div>
                   )}
+                  {service.id === "hydration-facial" && (
+                    <div className="mb-5 overflow-hidden rounded-xl border border-[#C9C2B6] bg-[#EAE7E2]">
+                      <Image
+                        src="https://i.ibb.co.com/5WzF0LRx/Gemini-Generated-Image-eb2e457df00e0b39-2.jpg"
+                        alt="Bridal / Event Updo"
+                        width={800}
+                        height={1067}
+                        unoptimized
+                        className="aspect-[4/5] w-full object-cover object-top"
+                      />
+                    </div>
+                  )}
                   <div className="flex items-start justify-between gap-3">
                     <span className="inline-flex rounded-full border border-[#C9C2B6] bg-[#EAE7E2] px-3 py-1 text-xs font-medium text-[#1B365D]">
                       {service.category}
