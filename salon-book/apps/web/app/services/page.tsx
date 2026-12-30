@@ -2,6 +2,7 @@
 
 import * as React from "react"
 import Link from "next/link"
+import Image from "next/image"
 import { Search, Star } from "lucide-react"
 
 import { salonServices, serviceCategories } from "@/lib/services-data"
@@ -152,6 +153,30 @@ export default function ServicesPage() {
                   key={service.id}
                   className="flex h-full flex-col rounded-2xl border border-[#C9C2B6] bg-[#FAF8F5] p-6 shadow-sm"
                 >
+                  {service.id === "signature-cut-finish" && (
+                    <div className="mb-5 overflow-hidden rounded-xl border border-[#C9C2B6] bg-[#EAE7E2]">
+                      <Image
+                        src="https://i.ibb.co.com/LXbWLCFS/Gemini-Generated-Image-eb2e457df00e0b39.jpg"
+                        alt="Signature Cut & Finish"
+                        width={800}
+                        height={1067}
+                        unoptimized
+                        className="aspect-[4/5] w-full object-cover object-top"
+                      />
+                    </div>
+                  )}
+                  {service.id === "wash-cut-blowout" && (
+                    <div className="mb-5 overflow-hidden rounded-xl border border-[#C9C2B6] bg-[#EAE7E2]">
+                      <Image
+                        src="https://i.ibb.co.com/Dgz2fHGY/Gemini-Generated-Image-eb2e457df00e0b39-5.jpg"
+                        alt="Hair Color & Highlights"
+                        width={800}
+                        height={1067}
+                        unoptimized
+                        className="aspect-[4/5] w-full object-cover object-top"
+                      />
+                    </div>
+                  )}
                   <div className="flex items-start justify-between gap-3">
                     <span className="inline-flex rounded-full border border-[#C9C2B6] bg-[#EAE7E2] px-3 py-1 text-xs font-medium text-[#1B365D]">
                       {service.category}
