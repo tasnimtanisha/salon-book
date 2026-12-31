@@ -249,6 +249,18 @@ export default function ServicesPage() {
                       />
                     </div>
                   )}
+                  {service.id === "scalp-reset" && (
+                    <div className="mb-5 overflow-hidden rounded-xl border border-[#C9C2B6] bg-[#EAE7E2]">
+                      <Image
+                        src="https://i.ibb.co.com/JFQqwF1Y/Gemini-Generated-Image-c062366a58168c20-1.jpg"
+                        alt="Scalp Reset Treatment"
+                        width={800}
+                        height={1067}
+                        unoptimized
+                        className="aspect-[4/5] w-full object-cover object-top"
+                      />
+                    </div>
+                  )}
                   <div className="flex items-start justify-between gap-3">
                     <span className="inline-flex rounded-full border border-[#C9C2B6] bg-[#EAE7E2] px-3 py-1 text-xs font-medium text-[#1B365D]">
                       {service.category}
