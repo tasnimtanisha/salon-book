@@ -3,6 +3,7 @@
 import * as React from "react"
 import Link from "next/link"
 import Image from "next/image"
+import { useRouter } from "next/navigation"
 import { Search, Star } from "lucide-react"
 
 import { salonServices, serviceCategories } from "@/lib/services-data"
@@ -23,9 +24,18 @@ const sortOptions: SortOption[] = [
 ]
 
 export default function ServicesPage() {
+  const router = useRouter()
   const [search, setSearch] = React.useState("")
   const [category, setCategory] = React.useState<(typeof categories)[number]>("All")
   const [sort, setSort] = React.useState<SortOption>("Featured")
+
+  React.useEffect(() => {
+    const requestedCategory = new URLSearchParams(window.location.search).get("category")
+    const matchingCategory = categories.find((item) => item === requestedCategory)
+    if (matchingCategory && matchingCategory !== "All") {
+      setCategory(matchingCategory)
+    }
+  }, [])
 
   const filteredServices = React.useMemo(() => {
     const query = search.trim().toLowerCase()
@@ -60,6 +70,7 @@ export default function ServicesPage() {
     setSearch("")
     setCategory("All")
     setSort("Featured")
+    router.replace("/services", { scroll: false })
   }
 
   return (
