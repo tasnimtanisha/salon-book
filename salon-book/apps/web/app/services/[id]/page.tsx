@@ -33,6 +33,8 @@ export default function ServiceDetailsPage() {
   const service = salonServicesById[id]
   const serviceImage = service?.image || salonServicesById[id]?.image
   const [minimumDate, setMinimumDate] = React.useState("")
+  const [bookingPanelHeight, setBookingPanelHeight] = React.useState(520)
+  const bookingPanelRef = React.useRef<HTMLElement | null>(null)
   const [bookingDate, setBookingDate] = React.useState("")
   const [selectedTime, setSelectedTime] = React.useState("")
   const [note, setNote] = React.useState("")
@@ -41,6 +43,22 @@ export default function ServiceDetailsPage() {
   React.useEffect(() => {
     setMinimumDate(toLocalDateValue(new Date()))
   }, [])
+
+  React.useEffect(() => {
+    const bookingPanel = bookingPanelRef.current
+    if (!bookingPanel) return
+
+    const updateImageHeight = () => {
+      setBookingPanelHeight(Math.ceil(bookingPanel.getBoundingClientRect().height))
+    }
+
+    updateImageHeight()
+    if (typeof ResizeObserver === "undefined") return
+
+    const observer = new ResizeObserver(updateImageHeight)
+    observer.observe(bookingPanel)
+    return () => observer.disconnect()
+  }, [service?.id])
 
   if (!service) {
     return (
@@ -90,20 +108,67 @@ export default function ServiceDetailsPage() {
           Back to Browse Services
         </Link>
 
-        <div className="mt-6 grid items-stretch gap-6 lg:grid-cols-[minmax(0,1fr)_420px] lg:gap-6">
-          <div className="relative h-full min-h-[260px] w-full overflow-hidden rounded-2xl bg-[#FAF8F5]">
-            {serviceImage && (
-              <Image
-                src={serviceImage}
-                alt={service.title}
-                fill
-                unoptimized
-                className="h-full w-full object-cover object-top"
-              />
-            )}
+        <div className="mt-6 grid grid-cols-1 items-start gap-6 lg:grid-cols-12">
+          <div className="min-w-0 lg:col-span-7">
+            <div
+              className="relative aspect-[4/3] min-h-[260px] w-full overflow-hidden rounded-2xl bg-[#FAF8F5] lg:aspect-auto lg:h-[var(--booking-panel-height)]"
+              style={{ "--booking-panel-height": `${bookingPanelHeight}px` } as React.CSSProperties}
+            >
+              {serviceImage && (
+                <Image
+                  src={serviceImage}
+                  alt={service.title}
+                  fill
+                  unoptimized
+                  className="h-full w-full object-cover object-top"
+                />
+              )}
+            </div>
+
+            <section className="mt-10 max-w-4xl" aria-labelledby="service-title">
+              <span className="inline-flex rounded-full border border-[#C9C2B6] bg-[#FAF8F5] px-3 py-1.5 text-xs font-semibold text-[#1B365D]">
+                {service.category}
+              </span>
+              <h1 id="service-title" className="mt-5 font-serif text-4xl leading-tight tracking-tight text-[#141C2B] sm:text-5xl">
+                {service.title}
+              </h1>
+              <div className="mt-5 flex flex-wrap items-center gap-x-5 gap-y-2 text-sm">
+                <span className="font-semibold text-[#141C2B]">{service.salon}</span>
+                <span className="text-[#475569]">with {service.stylist}</span>
+                <span className="inline-flex items-center gap-1 font-medium text-[#141C2B]">
+                  <Star aria-hidden="true" className="h-4 w-4 fill-[#1B365D] text-[#1B365D]" />
+                  {service.rating.toFixed(1)}
+                </span>
+              </div>
+              <p className="mt-7 text-base leading-8 text-[#475569] sm:text-lg">
+                {service.details}
+              </p>
+              <div className="mt-8 flex flex-wrap gap-x-10 gap-y-4 border-y border-[#C9C2B6] py-5">
+                <div className="flex items-center gap-3">
+                  <Clock3 aria-hidden="true" className="h-5 w-5 text-[#1B365D]" />
+                  <div>
+                    <p className="text-xs text-[#475569]">Duration</p>
+                    <p className="mt-1 text-sm font-semibold text-[#141C2B]">{service.duration} minutes</p>
+                  </div>
+                </div>
+                <div>
+                  <p className="text-xs text-[#475569]">Transparent price</p>
+                  <p className="mt-1 text-lg font-semibold text-[#1B365D]">${service.price}</p>
+                </div>
+              </div>
+              <section className="mt-8" aria-labelledby="preparation-heading">
+                <h2 id="preparation-heading" className="font-serif text-2xl text-[#141C2B]">
+                  Before your visit
+                </h2>
+                <p className="mt-3 text-sm leading-7 text-[#475569]">{service.preparation}</p>
+                <p className="mt-3 text-sm leading-7 text-[#475569]">
+                  Please review the salon’s rescheduling and cancellation notice rules before confirming your appointment.
+                </p>
+              </section>
+            </section>
           </div>
 
-          <aside className="rounded-2xl border border-[#C9C2B6] bg-[#FAF8F5] p-5 shadow-sm sm:p-7" aria-labelledby="booking-panel-heading">
+          <aside ref={(element) => { bookingPanelRef.current = element }} className="self-start rounded-2xl border border-[#C9C2B6] bg-[#FAF8F5] p-5 shadow-sm sm:p-7 lg:col-span-5 lg:sticky lg:top-24" aria-labelledby="booking-panel-heading">
             <div>
               <p className="text-sm font-semibold uppercase tracking-[0.14em] text-[#1B365D]">
                 PLAN YOUR VISIT
@@ -213,47 +278,6 @@ export default function ServiceDetailsPage() {
           </aside>
         </div>
 
-        <section className="mt-10 max-w-4xl" aria-labelledby="service-title">
-          <span className="inline-flex rounded-full border border-[#C9C2B6] bg-[#FAF8F5] px-3 py-1.5 text-xs font-semibold text-[#1B365D]">
-            {service.category}
-          </span>
-          <h1 id="service-title" className="mt-5 font-serif text-4xl leading-tight tracking-tight text-[#141C2B] sm:text-5xl">
-            {service.title}
-          </h1>
-          <div className="mt-5 flex flex-wrap items-center gap-x-5 gap-y-2 text-sm">
-            <span className="font-semibold text-[#141C2B]">{service.salon}</span>
-            <span className="text-[#475569]">with {service.stylist}</span>
-            <span className="inline-flex items-center gap-1 font-medium text-[#141C2B]">
-              <Star aria-hidden="true" className="h-4 w-4 fill-[#1B365D] text-[#1B365D]" />
-              {service.rating.toFixed(1)}
-            </span>
-          </div>
-          <p className="mt-7 text-base leading-8 text-[#475569] sm:text-lg">
-            {service.details}
-          </p>
-          <div className="mt-8 flex flex-wrap gap-x-10 gap-y-4 border-y border-[#C9C2B6] py-5">
-            <div className="flex items-center gap-3">
-              <Clock3 aria-hidden="true" className="h-5 w-5 text-[#1B365D]" />
-              <div>
-                <p className="text-xs text-[#475569]">Duration</p>
-                <p className="mt-1 text-sm font-semibold text-[#141C2B]">{service.duration} minutes</p>
-              </div>
-            </div>
-            <div>
-              <p className="text-xs text-[#475569]">Transparent price</p>
-              <p className="mt-1 text-lg font-semibold text-[#1B365D]">${service.price}</p>
-            </div>
-          </div>
-          <section className="mt-8" aria-labelledby="preparation-heading">
-            <h2 id="preparation-heading" className="font-serif text-2xl text-[#141C2B]">
-              Before your visit
-            </h2>
-            <p className="mt-3 text-sm leading-7 text-[#475569]">{service.preparation}</p>
-            <p className="mt-3 text-sm leading-7 text-[#475569]">
-              Please review the salon’s rescheduling and cancellation notice rules before confirming your appointment.
-            </p>
-          </section>
-        </section>
       </div>
     </main>
   )
