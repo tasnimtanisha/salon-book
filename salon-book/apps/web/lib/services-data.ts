@@ -6,6 +6,7 @@ export type ServiceCategory =
 
 export type SalonService = {
   id: string
+  image: string
   category: ServiceCategory
   title: string
   description: string
@@ -28,6 +29,7 @@ export const serviceCategories: ServiceCategory[] = [
 export const salonServices: SalonService[] = [
   {
     id: "signature-cut-finish",
+    image: "https://i.ibb.co.com/LXbWLCFS/Gemini-Generated-Image-eb2e457df00e0b39.jpg",
     category: "Haircuts & Styling",
     title: "Signature Cut & Finish",
     description: "A considered cut finished with a soft, polished blow-dry.",
@@ -42,6 +44,7 @@ export const salonServices: SalonService[] = [
   },
   {
     id: "wash-cut-blowout",
+    image: "https://i.ibb.co.com/XfL1jQMh/Gemini-Generated-Image-eb2e457df00e0b39-1.jpg",
     category: "Haircuts & Styling",
     title: "Wash, Cut & Blowout",
     description: "A fresh shape, relaxing wash, and style to suit your day.",
@@ -56,6 +59,7 @@ export const salonServices: SalonService[] = [
   },
   {
     id: "soft-layers-style",
+    image: "https://i.ibb.co.com/JRNHcFsT/Gemini-Generated-Image-eb2e457df00e0b39-5.jpg",
     category: "Haircuts & Styling",
     title: "Soft Layers & Style",
     description: "Light, movement-friendly layers with a natural finish.",
@@ -70,6 +74,7 @@ export const salonServices: SalonService[] = [
   },
   {
     id: "gloss-tone-refresh",
+    image: "https://i.ibb.co.com/sZZXYJz/Gemini-Generated-Image-7c4e6e88b8dbd25f.jpg",
     category: "Color & Treatments",
     title: "Gloss & Tone Refresh",
     description: "Bring shine and balance back to your existing color.",
@@ -84,6 +89,7 @@ export const salonServices: SalonService[] = [
   },
   {
     id: "dimensional-balayage",
+    image: "https://i.ibb.co.com/Kc4t7S3G/Gemini-Generated-Image-7c4e6e88b8dbd25f-1.jpg",
     category: "Color & Treatments",
     title: "Dimensional Balayage",
     description: "Hand-painted dimension tailored to your natural tone.",
@@ -98,6 +104,7 @@ export const salonServices: SalonService[] = [
   },
   {
     id: "calm-clear-facial",
+    image: "https://i.ibb.co.com/gnGCDBT/Gemini-Generated-Image-d736ca3643d6bdfb.jpg",
     category: "Skincare & Facials",
     title: "Calm & Clear Facial",
     description: "A gentle, restorative facial focused on skin balance.",
@@ -112,6 +119,7 @@ export const salonServices: SalonService[] = [
   },
   {
     id: "hydration-facial",
+    image: "https://i.ibb.co.com/5WzF0LRx/Gemini-Generated-Image-eb2e457df00e0b39-2.jpg",
     category: "Skincare & Facials",
     title: "Deep Hydration Facial",
     description: "Comforting hydration and a fresh, dewy finish.",
@@ -126,6 +134,7 @@ export const salonServices: SalonService[] = [
   },
   {
     id: "restorative-massage",
+    image: "https://i.ibb.co.com/N6jCDp3T/Gemini-Generated-Image-c062366a58168c20.jpg",
     category: "Grooming & Spa",
     title: "Restorative Massage",
     description: "Unwind with a personalized full-body relaxation session.",
@@ -140,6 +149,7 @@ export const salonServices: SalonService[] = [
   },
   {
     id: "scalp-reset",
+    image: "https://i.ibb.co.com/JFQqwF1Y/Gemini-Generated-Image-c062366a58168c20-1.jpg",
     category: "Grooming & Spa",
     title: "Scalp Reset Treatment",
     description: "A soothing cleanse and scalp massage to restore balance.",
@@ -153,3 +163,6 @@ export const salonServices: SalonService[] = [
     preparation: "Share any scalp sensitivities or product allergies with your stylist before the treatment.",
   },
 ]
+
+export const salonServicesById: Readonly<Record<string, SalonService>> =
+  Object.fromEntries(salonServices.map((service) => [service.id, service]))

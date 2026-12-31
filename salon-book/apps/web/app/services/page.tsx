@@ -153,114 +153,16 @@ export default function ServicesPage() {
                   key={service.id}
                   className="flex h-full flex-col overflow-hidden rounded-2xl bg-[#FAF8F5]"
                 >
-                  {service.id === "signature-cut-finish" && (
-                    <div className="aspect-[4/5] w-full overflow-hidden rounded-t-2xl">
-                      <Image
-                        src="https://i.ibb.co.com/LXbWLCFS/Gemini-Generated-Image-eb2e457df00e0b39.jpg"
-                        alt="Signature Cut & Finish"
-                        width={800}
-                        height={1067}
-                        unoptimized
-                        className="block h-full w-full object-cover object-top"
-                      />
-                    </div>
-                  )}
-                  {service.id === "wash-cut-blowout" && (
-                    <div className="aspect-[4/5] w-full overflow-hidden rounded-t-2xl">
-                      <Image
-                        src="https://i.ibb.co.com/XfL1jQMh/Gemini-Generated-Image-eb2e457df00e0b39-1.jpg"
-                        alt="Hair Color & Highlights"
-                        width={800}
-                        height={1067}
-                        unoptimized
-                        className="block h-full w-full object-cover object-top"
-                      />
-                    </div>
-                  )}
-                  {service.id === "soft-layers-style" && (
-                    <div className="aspect-[4/5] w-full overflow-hidden rounded-t-2xl">
-                      <Image
-                        src="https://i.ibb.co.com/JRNHcFsT/Gemini-Generated-Image-eb2e457df00e0b39-5.jpg"
-                        alt="Facial & Skin Care"
-                        width={800}
-                        height={1067}
-                        unoptimized
-                        className="block h-full w-full object-cover object-top"
-                      />
-                    </div>
-                  )}
-                  {service.id === "gloss-tone-refresh" && (
-                    <div className="aspect-[4/5] w-full overflow-hidden rounded-t-2xl">
-                      <Image
-                        src="https://i.ibb.co.com/sZZXYJz/Gemini-Generated-Image-7c4e6e88b8dbd25f.jpg"
-                        alt="Gloss & Tone Refresh"
-                        width={800}
-                        height={1067}
-                        unoptimized
-                        className="block h-full w-full object-cover object-top"
-                      />
-                    </div>
-                  )}
-                  {service.id === "dimensional-balayage" && (
-                    <div className="aspect-[4/5] w-full overflow-hidden rounded-t-2xl">
-                      <Image
-                        src="https://i.ibb.co.com/Kc4t7S3G/Gemini-Generated-Image-7c4e6e88b8dbd25f-1.jpg"
-                        alt="Dimensional Balayage"
-                        width={800}
-                        height={1067}
-                        unoptimized
-                        className="block h-full w-full object-cover object-top"
-                      />
-                    </div>
-                  )}
-                  {service.id === "calm-clear-facial" && (
-                    <div className="aspect-[4/5] w-full overflow-hidden rounded-t-2xl">
-                      <Image
-                        src="https://i.ibb.co.com/gnGCDBT/Gemini-Generated-Image-d736ca3643d6bdfb.jpg"
-                        alt="Calm & Clear Facial"
-                        width={800}
-                        height={1067}
-                        unoptimized
-                        className="block h-full w-full object-cover object-top"
-                      />
-                    </div>
-                  )}
-                  {service.id === "restorative-massage" && (
-                    <div className="aspect-[4/5] w-full overflow-hidden rounded-t-2xl">
-                      <Image
-                        src="https://i.ibb.co.com/N6jCDp3T/Gemini-Generated-Image-c062366a58168c20.jpg"
-                        alt="Restorative Massage"
-                        width={800}
-                        height={1067}
-                        unoptimized
-                        className="block h-full w-full object-cover object-top"
-                      />
-                    </div>
-                  )}
-                  {service.id === "hydration-facial" && (
-                    <div className="aspect-[4/5] w-full overflow-hidden rounded-t-2xl">
-                      <Image
-                        src="https://i.ibb.co.com/5WzF0LRx/Gemini-Generated-Image-eb2e457df00e0b39-2.jpg"
-                        alt="Bridal / Event Updo"
-                        width={800}
-                        height={1067}
-                        unoptimized
-                        className="block h-full w-full object-cover object-top"
-                      />
-                    </div>
-                  )}
-                  {service.id === "scalp-reset" && (
-                    <div className="aspect-[4/5] w-full overflow-hidden rounded-t-2xl">
-                      <Image
-                        src="https://i.ibb.co.com/JFQqwF1Y/Gemini-Generated-Image-c062366a58168c20-1.jpg"
-                        alt="Scalp Reset Treatment"
-                        width={800}
-                        height={1067}
-                        unoptimized
-                        className="block h-full w-full object-cover object-top"
-                      />
-                    </div>
-                  )}
+                  <div className="aspect-[4/5] w-full overflow-hidden rounded-t-2xl">
+                    <Image
+                      src={service.image}
+                      alt={service.title}
+                      width={800}
+                      height={1067}
+                      unoptimized
+                      className="block h-full w-full object-cover object-top"
+                    />
+                  </div>
                   <div className="flex flex-col flex-1 p-5 pb-6">
                     <div className="flex items-center justify-between gap-3">
                       <span className="inline-flex rounded-full border border-[#C9C2B6] bg-[#EAE7E2] px-3 py-1 text-xs font-medium text-[#1B365D]">
