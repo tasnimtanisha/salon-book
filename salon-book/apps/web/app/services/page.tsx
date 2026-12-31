@@ -151,155 +151,151 @@ export default function ServicesPage() {
               {filteredServices.map((service) => (
                 <article
                   key={service.id}
-                  className="flex h-full flex-col rounded-2xl border border-[#C9C2B6] bg-[#FAF8F5] p-6 shadow-sm"
+                  className="flex h-full flex-col overflow-hidden rounded-2xl bg-[#FAF8F5]"
                 >
                   {service.id === "signature-cut-finish" && (
-                    <div className="mb-5 overflow-hidden rounded-xl border border-[#C9C2B6] bg-[#EAE7E2]">
+                    <div className="aspect-[4/5] w-full overflow-hidden rounded-t-2xl">
                       <Image
                         src="https://i.ibb.co.com/LXbWLCFS/Gemini-Generated-Image-eb2e457df00e0b39.jpg"
                         alt="Signature Cut & Finish"
                         width={800}
                         height={1067}
                         unoptimized
-                        className="aspect-[4/5] w-full object-cover object-top"
+                        className="block h-full w-full object-cover object-top"
                       />
                     </div>
                   )}
                   {service.id === "wash-cut-blowout" && (
-                    <div className="mb-5 overflow-hidden rounded-xl border border-[#C9C2B6] bg-[#EAE7E2]">
+                    <div className="aspect-[4/5] w-full overflow-hidden rounded-t-2xl">
                       <Image
                         src="https://i.ibb.co.com/XfL1jQMh/Gemini-Generated-Image-eb2e457df00e0b39-1.jpg"
                         alt="Hair Color & Highlights"
                         width={800}
                         height={1067}
                         unoptimized
-                        className="aspect-[4/5] w-full object-cover object-top"
+                        className="block h-full w-full object-cover object-top"
                       />
                     </div>
                   )}
                   {service.id === "soft-layers-style" && (
-                    <div className="mb-5 overflow-hidden rounded-xl border border-[#C9C2B6] bg-[#EAE7E2]">
+                    <div className="aspect-[4/5] w-full overflow-hidden rounded-t-2xl">
                       <Image
                         src="https://i.ibb.co.com/JRNHcFsT/Gemini-Generated-Image-eb2e457df00e0b39-5.jpg"
                         alt="Facial & Skin Care"
                         width={800}
                         height={1067}
                         unoptimized
-                        className="aspect-[4/5] w-full object-cover object-top"
+                        className="block h-full w-full object-cover object-top"
                       />
                     </div>
                   )}
                   {service.id === "gloss-tone-refresh" && (
-                    <div className="mb-5 overflow-hidden rounded-xl border border-[#C9C2B6] bg-[#EAE7E2]">
+                    <div className="aspect-[4/5] w-full overflow-hidden rounded-t-2xl">
                       <Image
                         src="https://i.ibb.co.com/sZZXYJz/Gemini-Generated-Image-7c4e6e88b8dbd25f.jpg"
                         alt="Gloss & Tone Refresh"
                         width={800}
                         height={1067}
                         unoptimized
-                        className="aspect-[4/5] w-full object-cover object-top"
+                        className="block h-full w-full object-cover object-top"
                       />
                     </div>
                   )}
                   {service.id === "dimensional-balayage" && (
-                    <div className="mb-5 overflow-hidden rounded-xl border border-[#C9C2B6] bg-[#EAE7E2]">
+                    <div className="aspect-[4/5] w-full overflow-hidden rounded-t-2xl">
                       <Image
                         src="https://i.ibb.co.com/Kc4t7S3G/Gemini-Generated-Image-7c4e6e88b8dbd25f-1.jpg"
                         alt="Dimensional Balayage"
                         width={800}
                         height={1067}
                         unoptimized
-                        className="aspect-[4/5] w-full object-cover object-top"
+                        className="block h-full w-full object-cover object-top"
                       />
                     </div>
                   )}
                   {service.id === "calm-clear-facial" && (
-                    <div className="mb-5 overflow-hidden rounded-xl border border-[#C9C2B6] bg-[#EAE7E2]">
+                    <div className="aspect-[4/5] w-full overflow-hidden rounded-t-2xl">
                       <Image
                         src="https://i.ibb.co.com/gnGCDBT/Gemini-Generated-Image-d736ca3643d6bdfb.jpg"
                         alt="Calm & Clear Facial"
                         width={800}
                         height={1067}
                         unoptimized
-                        className="aspect-[4/5] w-full object-cover object-top"
+                        className="block h-full w-full object-cover object-top"
                       />
                     </div>
                   )}
                   {service.id === "restorative-massage" && (
-                    <div className="mb-5 overflow-hidden rounded-xl border border-[#C9C2B6] bg-[#EAE7E2]">
+                    <div className="aspect-[4/5] w-full overflow-hidden rounded-t-2xl">
                       <Image
                         src="https://i.ibb.co.com/N6jCDp3T/Gemini-Generated-Image-c062366a58168c20.jpg"
                         alt="Restorative Massage"
                         width={800}
                         height={1067}
                         unoptimized
-                        className="aspect-[4/5] w-full object-cover object-top"
+                        className="block h-full w-full object-cover object-top"
                       />
                     </div>
                   )}
                   {service.id === "hydration-facial" && (
-                    <div className="mb-5 overflow-hidden rounded-xl border border-[#C9C2B6] bg-[#EAE7E2]">
+                    <div className="aspect-[4/5] w-full overflow-hidden rounded-t-2xl">
                       <Image
                         src="https://i.ibb.co.com/5WzF0LRx/Gemini-Generated-Image-eb2e457df00e0b39-2.jpg"
                         alt="Bridal / Event Updo"
                         width={800}
                         height={1067}
                         unoptimized
-                        className="aspect-[4/5] w-full object-cover object-top"
+                        className="block h-full w-full object-cover object-top"
                       />
                     </div>
                   )}
                   {service.id === "scalp-reset" && (
-                    <div className="mb-5 overflow-hidden rounded-xl border border-[#C9C2B6] bg-[#EAE7E2]">
+                    <div className="aspect-[4/5] w-full overflow-hidden rounded-t-2xl">
                       <Image
                         src="https://i.ibb.co.com/JFQqwF1Y/Gemini-Generated-Image-c062366a58168c20-1.jpg"
                         alt="Scalp Reset Treatment"
                         width={800}
                         height={1067}
                         unoptimized
-                        className="aspect-[4/5] w-full object-cover object-top"
+                        className="block h-full w-full object-cover object-top"
                       />
                     </div>
                   )}
-                  <div className="flex items-start justify-between gap-3">
-                    <span className="inline-flex rounded-full border border-[#C9C2B6] bg-[#EAE7E2] px-3 py-1 text-xs font-medium text-[#1B365D]">
-                      {service.category}
-                    </span>
-                    <span className="inline-flex items-center gap-1 text-sm font-medium text-[#141C2B]">
-                      <Star aria-hidden="true" className="h-4 w-4 fill-[#1B365D] text-[#1B365D]" />
-                      {service.rating.toFixed(1)}
-                    </span>
-                  </div>
-
-                  <h2 className="mt-5 font-serif text-2xl font-semibold tracking-tight text-[#141C2B]">
-                    {service.title}
-                  </h2>
-                  <p className="mt-2 min-h-12 text-sm leading-6 text-[#475569]">
-                    {service.description}
-                  </p>
-
-                  <div className="mt-5 border-t border-[#C9C2B6] pt-4">
-                    <p className="text-sm font-medium text-[#141C2B]">{service.salon}</p>
-                    <p className="mt-1 text-sm text-[#475569]">with {service.stylist}</p>
-                  </div>
-
-                  <div className="mt-5 flex items-end justify-between gap-4">
-                    <div>
-                      <p className="text-xs text-[#475569]">Duration</p>
-                      <p className="mt-1 text-sm font-semibold text-[#141C2B]">{service.duration} min</p>
+                  <div className="flex flex-col flex-1 p-5 pb-6">
+                    <div className="flex items-center justify-between gap-3">
+                      <span className="inline-flex rounded-full border border-[#C9C2B6] bg-[#EAE7E2] px-3 py-1 text-xs font-medium text-[#1B365D]">
+                        {service.category}
+                      </span>
+                      <span className="inline-flex items-center gap-1 text-sm font-medium text-[#141C2B]">
+                        <Star aria-hidden="true" className="h-4 w-4 fill-[#1B365D] text-[#1B365D]" />
+                        {service.rating.toFixed(1)}
+                      </span>
                     </div>
-                    <div className="text-right">
-                      <p className="text-xs text-[#475569]">Transparent price</p>
-                      <p className="mt-1 text-lg font-semibold text-[#1B365D]">${service.price}</p>
+
+                    <h2 className="mt-2 text-lg font-bold text-[#1B365D] md:text-xl">
+                      {service.title}
+                    </h2>
+                    <p className="mt-1 truncate text-sm text-[#475569]">
+                      {service.salon} <span className="text-[#C9C2B6]">•</span> with {service.stylist}
+                    </p>
+                    <p className="mt-3 flex items-center gap-2 text-sm font-medium text-[#141C2B]">
+                      <span>{service.duration} min</span>
+                      <span aria-hidden="true" className="text-[#C9C2B6]">•</span>
+                      <span className="text-[#1B365D]">${service.price}</span>
+                    </p>
+                    <p className="mt-2 mb-6 line-clamp-1 text-sm leading-6 text-[#475569]">
+                      {service.description}
+                    </p>
+
+                    <div className="mt-auto pt-3">
+                      <Link
+                        href={`/services/${service.id}`}
+                        className="inline-flex min-h-11 w-full items-center justify-center rounded-full bg-[#1B365D] px-5 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-[#172B4D] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#1B365D] focus-visible:ring-offset-2 focus-visible:ring-offset-[#FAF8F5]"
+                      >
+                        Book Now
+                      </Link>
                     </div>
                   </div>
-
-                  <Link
-                    href={`/services/${service.id}`}
-                    className="mt-6 inline-flex min-h-11 items-center justify-center rounded-full bg-[#1B365D] px-5 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-[#122642] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#1B365D] focus-visible:ring-offset-2 focus-visible:ring-offset-[#FAF8F5]"
-                  >
-                    Book Now
-                  </Link>
                 </article>
               ))}
             </div>
