@@ -225,6 +225,18 @@ export default function ServicesPage() {
                       />
                     </div>
                   )}
+                  {service.id === "restorative-massage" && (
+                    <div className="mb-5 overflow-hidden rounded-xl border border-[#C9C2B6] bg-[#EAE7E2]">
+                      <Image
+                        src="https://i.ibb.co.com/N6jCDp3T/Gemini-Generated-Image-c062366a58168c20.jpg"
+                        alt="Restorative Massage"
+                        width={800}
+                        height={1067}
+                        unoptimized
+                        className="aspect-[4/5] w-full object-cover object-top"
+                      />
+                    </div>
+                  )}
                   {service.id === "hydration-facial" && (
                     <div className="mb-5 overflow-hidden rounded-xl border border-[#C9C2B6] bg-[#EAE7E2]">
                       <Image
