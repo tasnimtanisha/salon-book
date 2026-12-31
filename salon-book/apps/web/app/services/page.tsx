@@ -189,6 +189,18 @@ export default function ServicesPage() {
                       />
                     </div>
                   )}
+                  {service.id === "calm-clear-facial" && (
+                    <div className="mb-5 overflow-hidden rounded-xl border border-[#C9C2B6] bg-[#EAE7E2]">
+                      <Image
+                        src="https://i.ibb.co.com/gnGCDBT/Gemini-Generated-Image-d736ca3643d6bdfb.jpg"
+                        alt="Calm & Clear Facial"
+                        width={800}
+                        height={1067}
+                        unoptimized
+                        className="aspect-[4/5] w-full object-cover object-top"
+                      />
+                    </div>
+                  )}
                   {service.id === "hydration-facial" && (
                     <div className="mb-5 overflow-hidden rounded-xl border border-[#C9C2B6] bg-[#EAE7E2]">
                       <Image
