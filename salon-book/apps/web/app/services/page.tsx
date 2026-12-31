@@ -162,7 +162,7 @@ export default function ServicesPage() {
               {filteredServices.map((service) => (
                 <article
                   key={service.id}
-                  className="flex h-full flex-col overflow-hidden rounded-2xl bg-[#FAF8F5]"
+                  className="flex flex-col h-full overflow-hidden rounded-2xl bg-[#FAF8F5]"
                 >
                   <div className="aspect-[4/5] w-full overflow-hidden rounded-t-2xl">
                     <Image

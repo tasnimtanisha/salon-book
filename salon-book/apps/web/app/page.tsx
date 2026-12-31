@@ -11,6 +11,7 @@ import {
 
 import HeroBanner from "@/components/HeroBanner"
 import {
+  salonServices,
   salonServicesById,
   serviceCategories,
   type SalonService,
@@ -39,7 +40,18 @@ const categoryDetails: Record<
   },
 }
 
-const featuredServices = [
+const categoryStats = Object.fromEntries(
+  serviceCategories.map((category) => {
+    const services = salonServices.filter((service) => service.category === category)
+    const averageRating = services.reduce((total, service) => total + service.rating, 0) / services.length
+    return [category, { count: services.length, rating: averageRating.toFixed(1) }]
+  }),
+) as Record<ServiceCategory, { count: number; rating: string }>
+
+const solidNavyButtonClass =
+  "inline-flex items-center gap-1.5 rounded-full bg-[#1B365D] px-4 py-2 text-sm font-medium text-[#FAF8F5] transition-colors hover:bg-[#172B4D] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#1B365D] focus-visible:ring-offset-2 focus-visible:ring-offset-[#EAE7E2]"
+
+const mostBookedServices = [
   salonServicesById["signature-cut-finish"],
   salonServicesById["dimensional-balayage"],
   salonServicesById["calm-clear-facial"],
@@ -124,88 +136,107 @@ export default function Page() {
                 Browse by category
               </h2>
             </div>
-            <Link
-              href="/services"
-              className="inline-flex items-center gap-2 text-sm font-semibold text-[#1B365D] hover:text-[#172B4D] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#1B365D]"
-            >
+            <Link href="/services" className={solidNavyButtonClass}>
               All services <ArrowRight aria-hidden="true" className="h-4 w-4" />
             </Link>
           </div>
 
-          <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-4">
+          <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
             {serviceCategories.map((category) => {
               const { subtitle, Icon } = categoryDetails[category]
+              const { count, rating } = categoryStats[category]
               return (
                 <Link
                   key={category}
                   href={{ pathname: "/services", query: { category } }}
-                  className="group flex h-full min-h-40 flex-col rounded-2xl border border-[#C9C2B6] bg-[#FAF8F5] p-5 transition-colors hover:border-[#1B365D] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#1B365D]"
+                  className="group flex h-full flex-col rounded-2xl border border-[#C9C2B6] bg-[#FAF8F5] p-5 transition-colors hover:border-[#1B365D] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#1B365D]"
                 >
-                  <div className="flex items-center justify-between">
-                    <Icon aria-hidden="true" className="h-5 w-5 text-[#1B365D]" />
-                    <ArrowRight aria-hidden="true" className="h-4 w-4 text-[#475569] transition-transform group-hover:translate-x-1 group-hover:text-[#1B365D]" />
+                  <div className="flex items-start justify-between gap-3">
+                    <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-[#EAE7E2] text-[#1B365D]">
+                      <Icon aria-hidden="true" className="h-5 w-5" />
+                    </span>
+                    <span className="inline-flex items-center gap-1 rounded-full border border-[#C9C2B6] bg-[#EAE7E2] px-2.5 py-1 text-xs font-medium text-[#1B365D]">
+                      <Star aria-hidden="true" className="h-3.5 w-3.5 fill-[#1B365D]" />
+                      {rating} · {count} {count === 1 ? "service" : "services"}
+                    </span>
                   </div>
-                  <h3 className="mt-5 text-base font-semibold text-[#141C2B]">
+                  <h3 className="mt-5 text-lg font-semibold text-[#141C2B]">
                     {category}
                   </h3>
-                  <p className="mt-1 line-clamp-1 text-sm text-[#475569]">{subtitle}</p>
+                  <p className="mt-1.5 text-sm leading-6 text-[#475569]">{subtitle}</p>
+                  <div className="mt-auto border-t border-[#C9C2B6] pt-4">
+                    <span className="inline-flex items-center gap-1.5 text-sm font-semibold text-[#1B365D] transition-colors group-hover:text-[#172B4D]">
+                      Explore <ArrowRight aria-hidden="true" className="h-4 w-4 transition-transform group-hover:translate-x-0.5" />
+                    </span>
+                  </div>
                 </Link>
               )
             })}
           </div>
         </section>
 
-        <section className="mt-14 sm:mt-16" aria-labelledby="featured-heading">
-          <div className="mb-6 flex flex-wrap items-end justify-between gap-4">
-            <div>
+        <section className="mt-10 sm:mt-12" aria-labelledby="most-booked-heading">
+          <div className="mb-4 flex flex-wrap items-center justify-between gap-3">
+            <div className="flex items-center gap-3">
               <p className="text-sm font-semibold uppercase tracking-[0.16em] text-[#1B365D]">
-                THOUGHTFUL PICKS
+                MOST BOOKED
               </p>
-              <h2 id="featured-heading" className="mt-2 font-serif text-3xl text-[#141C2B] sm:text-4xl">
-                Featured services
+              <span className="hidden h-px w-12 bg-[#C9C2B6] sm:block" aria-hidden="true" />
+              <h2 id="most-booked-heading" className="sr-only">
+                Most Booked Services
               </h2>
             </div>
-            <Link
-              href="/services"
-              className="inline-flex items-center gap-2 text-sm font-semibold text-[#1B365D] hover:text-[#172B4D] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#1B365D]"
-            >
-              View All Services <ArrowRight aria-hidden="true" className="h-4 w-4" />
+            <Link href="/services" className={solidNavyButtonClass}>
+              View all 9 services <ArrowRight aria-hidden="true" className="h-4 w-4" />
             </Link>
           </div>
 
-          <div className="grid grid-cols-1 gap-5 md:grid-cols-3">
-            {featuredServices.map((service) => (
+          <div className="grid grid-cols-1 gap-6 md:grid-cols-3">
+            {mostBookedServices.map((service) => (
               <article
                 key={service.id}
-                className="flex h-full flex-col overflow-hidden rounded-2xl border border-[#C9C2B6] bg-[#FAF8F5]"
+                className="flex flex-col h-full overflow-hidden rounded-2xl bg-[#FAF8F5]"
               >
-                <div className="aspect-[4/3] w-full overflow-hidden bg-[#EAE7E2]">
+                <div className="aspect-[4/5] w-full overflow-hidden rounded-t-2xl">
                   <Image
                     src={service.image}
                     alt={service.title}
                     width={800}
-                    height={600}
+                    height={1067}
                     unoptimized
-                    className="block h-full w-full object-cover object-top transition-transform duration-300 hover:scale-[1.02]"
+                    className="block h-full w-full object-cover object-top"
                   />
                 </div>
-                <div className="flex flex-1 flex-col p-5">
-                  <p className="text-xs font-semibold uppercase tracking-wide text-[#1B365D]">
-                    {service.category}
-                  </p>
-                  <h3 className="mt-2 font-serif text-xl font-semibold text-[#141C2B]">
+                <div className="flex flex-col flex-1 p-5 pb-6">
+                  <div className="flex items-center justify-between gap-3">
+                    <span className="inline-flex rounded-full border border-[#C9C2B6] bg-[#EAE7E2] px-3 py-1 text-xs font-medium text-[#1B365D]">
+                      {service.category}
+                    </span>
+                    <span className="inline-flex items-center gap-1 text-sm font-medium text-[#141C2B]">
+                      <Star aria-hidden="true" className="h-4 w-4 fill-[#1B365D] text-[#1B365D]" />
+                      {service.rating.toFixed(1)}
+                    </span>
+                  </div>
+
+                  <h3 className="mt-2 text-lg font-bold text-[#1B365D] md:text-xl">
                     {service.title}
                   </h3>
-                  <p className="mt-1 line-clamp-1 text-sm text-[#475569]">
-                    {service.salon} · {service.stylist}
+                  <p className="mt-1 truncate text-sm text-[#475569]">
+                    {service.salon} <span className="text-[#C9C2B6]">•</span> with {service.stylist}
                   </p>
-                  <div className="mt-auto flex items-center justify-between gap-3 pt-5">
-                    <p className="text-sm font-semibold text-[#1B365D]">
-                      {service.duration} min · ${service.price}
-                    </p>
+                  <p className="mt-3 flex items-center gap-2 text-sm font-medium text-[#141C2B]">
+                    <span>{service.duration} min</span>
+                    <span aria-hidden="true" className="text-[#C9C2B6]">•</span>
+                    <span className="text-[#1B365D]">${service.price}</span>
+                  </p>
+                  <p className="mt-2 mb-6 line-clamp-1 text-sm leading-6 text-[#475569]">
+                    {service.description}
+                  </p>
+
+                  <div className="mt-auto pt-3">
                     <Link
                       href={`/services/${service.id}`}
-                      className="inline-flex min-h-10 items-center justify-center rounded-full bg-[#1B365D] px-4 py-2 text-sm font-semibold text-white transition-colors hover:bg-[#172B4D] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#1B365D] focus-visible:ring-offset-2 focus-visible:ring-offset-[#FAF8F5]"
+                      className="inline-flex min-h-11 w-full items-center justify-center rounded-full bg-[#1B365D] px-5 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-[#172B4D] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#1B365D] focus-visible:ring-offset-2 focus-visible:ring-offset-[#FAF8F5]"
                     >
                       Book Now
                     </Link>
