@@ -120,7 +120,18 @@ export default function ServiceDetailsPage() {
                   alt={service.title}
                   fill
                   unoptimized
-                  className="h-full w-full object-cover object-top"
+                  className={`h-full w-full object-cover ${
+                    serviceImage === "/images/skincare-facial-1.webp" ||
+                    serviceImage === "/images/skincare-facial-2.webp"
+                      ? ""
+                      : "object-top"
+                  }`}
+                  style={
+                    serviceImage === "/images/skincare-facial-1.webp" ||
+                    serviceImage === "/images/skincare-facial-2.webp"
+                      ? { objectPosition: "50% 60%" }
+                      : undefined
+                  }
                 />
               )}
             </div>

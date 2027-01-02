@@ -192,19 +192,31 @@ export default function Page() {
           </div>
 
           <div className="grid grid-cols-1 gap-6 md:grid-cols-3">
-            {mostBookedServices.map((service) => (
+            {mostBookedServices.map((service) => {
+              return (
               <article
                 key={service.id}
                 className="flex flex-col h-full overflow-hidden rounded-2xl bg-[#FAF8F5]"
               >
-                <div className="aspect-[4/5] w-full overflow-hidden rounded-t-2xl">
+                <div className="aspect-[4/3] w-full overflow-hidden rounded-t-2xl">
                   <Image
                     src={service.image}
                     alt={service.title}
                     width={800}
-                    height={1067}
+                    height={600}
                     unoptimized
-                    className="block h-full w-full object-cover object-top"
+                    className={`block h-full w-full object-cover ${
+                      service.image === "/images/skincare-facial-1.webp" ||
+                      service.image === "/images/skincare-facial-2.webp"
+                        ? ""
+                        : "object-top"
+                    }`}
+                    style={
+                      service.image === "/images/skincare-facial-1.webp" ||
+                      service.image === "/images/skincare-facial-2.webp"
+                        ? { objectPosition: "50% 60%" }
+                        : undefined
+                    }
                   />
                 </div>
                 <div className="flex flex-col flex-1 p-5 pb-6">
@@ -243,7 +255,8 @@ export default function Page() {
                   </div>
                 </div>
               </article>
-            ))}
+              )
+            })}
           </div>
         </section>
 
